@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEE5 Cricket Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7f5;
+    color: #17251d;
+}
+
+header {
+    background: #092d20;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #b5f35d;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.cart-btn {
+    background: #b5f35d;
+    color: #092d20;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(0,25,15,.94), rgba(0,25,15,.35)),
+    url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1400')
+    center/cover;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    background: #b5f35d;
+    color: #092d20;
+    padding: 13px 25px;
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.section {
+    padding: 45px 7%;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    padding: 10px 17px;
+    border: 1px solid #17432d;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #17432d;
+    color: white;
+}
+
+.search {
+    display: block;
+    margin: 0 auto 25px;
+    padding: 13px;
+    width: min(100%, 400px);
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 23px;
+}
+
+.product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000012;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e8eee8;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    margin-bottom: 9px;
+}
+
+.price {
+    color: #17833e;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0c3927;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #237b42;
+}
+
+.cart-panel {
+    display: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: min(380px, 100%);
+    background: white;
+    padding: 25px;
+    z-index: 10;
+    box-shadow: -5px 0 20px #0003;
+    overflow-y: auto;
+}
+
+.cart-panel h2 {
+    margin-bottom: 20px;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.cart-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+    padding: 4px 9px;
+    margin: 5px 3px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.checkout {
+    width: 100%;
+    background: #17833e;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #092d20;
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #c9d5cb;
+}
+
+@media(max-width:600px) {
+    .hero h1 {font-size: 34px;}
+    header {justify-content: center;}
+    nav {text-align: center;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ZEE5 SPORTS</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>PLAY LIKE A CHAMPION!</h1>
+        <p>Premium Cricket Accessories for Every Player.</p>
+        <a href="#products" class="shop-btn">SHOP NOW</a>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <h2>Our Cricket Collection</h2>
+
+    <input class="search" id="search"
+    placeholder="Search cricket products..."
+    oninput="renderProducts()">
+
+    <div class="filters">
+        <button class="active" onclick="filterProducts('All',this)">All</button>
+        <button onclick="filterProducts('Bat',this)">Bats</button>
+        <button onclick="filterProducts('Protection',this)">Protection</button>
+        <button onclick="filterProducts('Accessories',this)">Accessories</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section class="section" id="about">
+    <h2>Why Choose ZEE5 Sports?</h2>
+    <p style="text-align:center;line-height:2">
+        Quality cricket equipment, affordable prices and
+        everything you need to improve your game.
+        Shop your favourite cricket accessories with us!
+    </p>
+</section>
+
+<div class="cart-panel" id="cartPanel">
+    <span class="close" onclick="closeCart()">✕</span>
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div class="total">Total: Rs. <span id="total">0</span></div>
+    <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+</div>
+
+<footer>
+    <h2>ZEE5 SPORTS</h2>
+    <p>Your Cricket. Your Passion. Your Game.</p>
+    <p>© 2026 ZEE5 Sports. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = [
+{
+ id:1, name:"English Willow Cricket Bat",
+ price:20250, category:"Bat",
+ image:"https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=600"
+},
+{
+ id:2, name:"Cricket Batting Gloves",
+ price:2900, category:"Protection",
+ image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?w=600"
+},
+{
+ id:3, name:"Cricket Batting Pads",
+ price:4750, category:"Protection",
+ image:"https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600"
+},
+{
+ id:4, name:"Cricket Helmet",
+ price:3500, category:"Protection",
+ image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=600"
+},
+{
+ id:5, name:"Cricket Kit Bag",
+ price:5900, category:"Accessories",
+ image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
+},
+{
+ id:6, name:"Leather Cricket Ball",
+ price:1200, category:"Accessories",
+ image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?w=600"
+},
+{
+ id:7, name:"Cricket Shoes",
+ price:9600, category:"Accessories",
+ image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+},
+{
+ id:8, name:"Cricket Bat Grip",
+ price:550, category:"Accessories",
+ image:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=600"
+}
+];
+
+let cart = [];
+let currentFilter = "All";
+
+function renderProducts() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(p =>
+        (currentFilter === "All" ||
+         p.category === currentFilter) &&
+        p.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("productList").innerHTML =
+        filtered.map(p => `
+        <div class="product">
+            <img src="${p.image}" alt="${p.name}"
+                 onerror="this.src='https://placehold.co/600x400?text=Cricket+Gear'">
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <div class="price">Rs. ${p.price.toLocaleString("en-PK")}</div>
+                <button class="add-btn" onclick="addToCart(${p.id})">
+                    Add To Cart +
+                </button>
+            </div>
+        </div>
+    `).join("") || "<p>No products found.</p>";
+}
+
+function filterProducts(category, btn) {
+    currentFilter = category;
+    document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts();
+}
+
+function addToCart(id) {
+    const item = cart.find(p => p.id === id);
+
+    if(item) {
+        item.qty++;
+    } else {
+        const product = products.find(p => p.id === id);
+        cart.push({...product, qty:1});
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("cartCount").innerText =
+        cart.reduce((sum,p) => sum + p.qty, 0);
+
+    document.getElementById("cartItems").innerHTML =
+        cart.map(p => `
+        <div class="cart-item">
+            <strong>${p.name}</strong>
+            <p>Rs. ${p.price.toLocaleString("en-PK")} × ${p.qty}</p>
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            ${p.qty}
+            <button onclick="changeQty(${p.id},1)">+</button>
+            <button onclick="removeItem(${p.id})">Remove</button>
+        </div>
+    `).join("") || "<p>Your cart is empty.</p>";
+
+    const total = cart.reduce((sum,p) =>
+        sum + p.price * p.qty, 0);
+
+    document.getElementById("total").innerText =
+        total.toLocaleString("en-PK");
+}
+
+function changeQty(id, amount) {
+    const item = cart.find(p => p.id === id);
+    if(!item) return;
+
+    item.qty += amount;
+    if(item.qty <= 0) removeItem(id);
+    else updateCart();
+}
+
+function removeItem(id) {
+    cart = cart.filter(p => p.id !== id);
+    updateCart();
+}
+
+function openCart() {
+    document.getElementById("cartPanel").style.display = "block";
+}
+
+function closeCart() {
+    document.getElementById("cartPanel").style.display = "none";
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you for shopping at ZEE5 Sports! Please connect a payment or order system to complete your purchase.");
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
